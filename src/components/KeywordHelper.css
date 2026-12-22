@@ -1,0 +1,111 @@
+html[data-theme] .session-jelly-stage .keyword-pill-bar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+html[data-theme] .session-jelly-stage .keyword-reveal {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 36px;
+  border-radius: 999px;
+  border: 1.5px solid color-mix(in srgb, var(--jelly, #ef1f52) 28%, transparent);
+  background: var(--stage-800, #fff9fa);
+  padding: 0.35rem 0.85rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.25rem;
+  color: var(--ink, #57061f);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--ink, #57061f) 7%, transparent);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+html[data-theme] .session-jelly-stage .keyword-reveal:hover {
+  border-color: color-mix(in srgb, var(--jelly, #ef1f52) 55%, transparent);
+  background: color-mix(in srgb, var(--jelly, #ef1f52) 9%, var(--stage-800, #fff9fa));
+  transform: translateY(-1px);
+}
+
+html[data-theme] .session-jelly-stage .keyword-reveal:active {
+  transform: scale(0.96);
+}
+
+html[data-theme] .session-jelly-stage .keyword-reveal.is-split {
+  border-color: var(--jelly, #ef1f52);
+  background: color-mix(in srgb, var(--jelly, #ef1f52) 12%, var(--stage-800, #fff9fa));
+}
+
+html[data-theme="dark"] .session-jelly-stage .keyword-reveal {
+  border-color: color-mix(in srgb, var(--jelly) 36%, transparent);
+  background: var(--d-surface, #2b121e);
+  color: var(--ink, #ffeef3);
+  box-shadow: 0 6px 18px rgba(8, 2, 6, 0.42);
+}
+
+html[data-theme="dark"] .session-jelly-stage .keyword-reveal:hover,
+html[data-theme="dark"] .session-jelly-stage .keyword-reveal.is-split {
+  border-color: var(--jelly);
+  background: color-mix(in srgb, var(--jelly) 16%, var(--d-surface, #2b121e));
+}
+
+html[data-theme] .session-jelly-stage .keyword-hide-pill {
+  min-height: 36px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line-soft, rgba(87, 6, 31, 0.14));
+  background: transparent;
+  padding: 0.35rem 0.72rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--chalkdim, #8a3a52);
+  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+
+html[data-theme] .session-jelly-stage .keyword-hide-pill:hover {
+  border-color: color-mix(in srgb, var(--jelly, #ef1f52) 40%, transparent);
+  color: var(--ink, #57061f);
+  background: color-mix(in srgb, var(--jelly, #ef1f52) 8%, transparent);
+}
+
+.keyword-reveal-icon {
+  font-size: 0.92rem;
+  line-height: 1;
+}
+
+.jelly-split-words {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  overflow: visible;
+}
+
+.jelly-split-word {
+  position: absolute;
+  max-width: min(126px, 32vw);
+  transform: translate(-50%, -50%);
+  text-align: center;
+  font-family: var(--font-display, var(--fat, sans-serif));
+  font-size: clamp(12px, 1.45vw, 15.5px);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+  color: #ffffff;
+  text-shadow:
+    0 2px 10px rgba(20, 4, 12, 0.9),
+    0 1px 3px rgba(0, 0, 0, 0.78);
+  overflow-wrap: anywhere;
+  will-change: transform, opacity;
+  user-select: none;
+}
+
+@media (max-width: 600px) {
+  .jelly-split-word {
+    max-width: 102px;
+    font-size: 12px;
+  }
+}
